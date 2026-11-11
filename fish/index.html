@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02060d">
+  <title>NEON TIDE // 霓虹釣場</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="glyphs" aria-hidden="true"></canvas>
+  <canvas id="game" aria-hidden="true"></canvas>
+
+  <div class="fx scanlines" aria-hidden="true"></div>
+  <div class="fx vignette" aria-hidden="true"></div>
+  <div class="fx glitch-flash" id="glitchFlash" aria-hidden="true"></div>
+
+  <main class="ui">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-copy">
+          <h1>NEON TIDE<span class="slash">//</span><span class="cn">霓虹釣場</span></h1>
+          <p class="sub">TOP-DOWN DATA FISHING SIMULATION</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="stats">
+          <div class="stat">
+            <span class="k">SCORE</span>
+            <strong id="score">000000</strong>
+          </div>
+          <div class="stat">
+            <span class="k">CATCH</span>
+            <strong id="catchCount">00</strong>
+          </div>
+        </div>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="切換音效" aria-pressed="true">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="sound-label">SFX</span>
+        </button>
+      </div>
+    </header>
+    <section class="sonar-panel panel" aria-label="聲納">
+      <div class="panel-head">
+        <span class="panel-title">SONAR <b>//</b> 聲納</span>
+        <span class="live-tag"><i></i>LIVE</span>
+      </div>
+      <div class="sonar-wrap">
+        <canvas id="sonar" width="320" height="320"></canvas>
+      </div>
+      <div class="sonar-legend">
+        <span><i class="lg-fish"></i>魚群</span>
+        <span><i class="lg-lure"></i>誘餌</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="操作說明">
+      <div class="ctrl"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>移動船隻</span></div>
+      <div class="ctrl"><kbd class="wide">HOLD</kbd><span>按住蓄力拋竿</span></div>
+      <div class="ctrl"><kbd class="wide">CLICK</kbd><span>魚訊時揚竿</span></div>
+      <div class="ctrl"><kbd>Q</kbd><span>收回釣線</span></div>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="statusText">按住左鍵蓄力拋竿</span>
+    </div>
+
+    <div class="reel-panel panel" id="reelPanel" hidden>
+      <div class="reel-head">
+        <span class="panel-title">REEL <b>//</b> 收線</span>
+        <span class="target-name" id="fishName">—</span>
+      </div>
+      <div class="meter">
+        <div class="meter-label"><span>張力 TENSION</span><span id="tensionVal">0%</span></div>
+        <div class="bar tension" id="tensionBar">
+          <div class="safe-zone"></div>
+          <div class="fill" id="tensionFill"></div>
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="meter">
+        <div class="meter-label"><span>進度 PROGRESS</span><span id="progressVal">0%</span></div>
+        <div class="bar progress">
+          <div class="fill" id="progressFill"></div>
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="reel-hint">按住收線 · 魚兒掙扎時務必鬆手</p>
+    </div>
+
+    <div class="catch-toast" id="catchToast" role="status" aria-live="polite" hidden></div>
+
+    <section class="intro" id="intro" aria-label="開始畫面">
+      <div class="intro-grid" aria-hidden="true"></div>
+      <div class="intro-card">
+        <div class="intro-top">
+          <p class="eyebrow"><i></i>SIGNAL ACQUIRED <span>// 深海訊號</span></p>
+          <span class="intro-coord">34.21°N / 139.77°E</span>
+        </div>
+        <h2>NEON <span class="tide-word">TIDE</span></h2>
+        <p class="intro-cn">霓虹釣場</p>
+        <p class="intro-copy">
+          在不斷重組的數據洋流中，聲納是唯一的羅盤。<br>
+          拋出誘餌、讀懂魚訊，與深海的幻光角力。
+        </p>
+        <div class="intro-actions">
+          <button class="start-btn" id="startBtn" type="button">
+            <span class="start-glyph">▶</span>
+            <span class="start-label">開始垂釣</span>
+            <span class="start-en">INITIATE DIVE</span>
+          </button>
+          <div class="intro-note">
+            <span>建議配戴耳機</span>
+            <span>音效於開始後啟用</span>
+          </div>
+        </div>
+        <div class="intro-steps">
+          <div><span>01</span>移動船隻尋找魚群</div>
+          <div><span>02</span>蓄力拋出誘餌</div>
+          <div><span>03</span>魚訊出現時揚竿</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/glyph-field.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
